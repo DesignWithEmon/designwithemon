@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Abdullah Al Emon | Senior Graphics Designer</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn more about Abdullah Al Emon's career, design philosophy, timeline, and capabilities as a Senior Graphic Designer at Vibeflow.">
+    <link rel="canonical" href="https://emons.vibeflow.team/about.html">
+
+    <!-- Open Graph (Facebook / LinkedIn / Slack) -->
+    <meta property="og:title" content="About Abdullah Al Emon | Senior Graphics Designer">
+    <meta property="og:description" content="Senior Graphic Designer specializing in visual identity, branding, and high-fidelity digital art at Vibeflow.">
+    <meta property="og:image" content="https://emons.vibeflow.team/mqg5e5so-Formal-PP.jpg">
+    <meta property="og:url" content="https://emons.vibeflow.team/about.html">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Abdullah Al Emon | Senior Graphics Designer">
+    <meta name="twitter:description" content="Senior Graphic Designer specializing in visual identity, branding, and high-fidelity digital art at Vibeflow.">
+    <meta name="twitter:image" content="https://emons.vibeflow.team/mqg5e5so-Formal-PP.jpg">
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Abdullah Al Emon",
+      "jobTitle": "Senior Graphics Designer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Vibeflow",
+        "url": "https://vibeflow.team"
+      },
+      "url": "https://emons.vibeflow.team/about.html",
+      "image": "https://emons.vibeflow.team/mqg5e5so-Formal-PP.jpg",
+      "sameAs": [
+        "https://www.behance.net/DesignwithEmon",
+        "https://dribbble.com/DesignwithEmon",
+        "https://wa.me/8801940761253"
+      ],
+      "description": "Senior Graphic Designer specializing in visual identity, branding, and high-fidelity digital art."
+    }
+    </script>
+
+    <!-- Performance & Preconnect Optimizations -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;700&family=Abril+Fatface&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Deferred JS Libraries for fast non-blocking parsing -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" defer></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" defer></script>
+    <script src="https://unpkg.com/framer-motion@11.11.13/dist/framer-motion.js" defer></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: 'var(--accent)',
+                        secondary: 'var(--secondary)',
+                        highlight: 'var(--highlight)',
+                        muted: 'var(--muted)',
+                        surface: 'var(--surface)',
+                        border: 'var(--border)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg: oklch(12% 0.01 240);
+            --surface: oklch(20% 0.02 240 / 0.4);
+            --fg: oklch(98% 0.005 240);
+            --muted: oklch(60% 0.01 240);
+            --border: oklch(100% 0 0 / 0.12);
+            --accent: oklch(58% 0.22 265);
+            --secondary: oklch(65% 0.25 340);
+            --highlight: oklch(80% 0.18 85);
+            
+            --font-display: 'Archivo', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --font-display-serif: 'Abril Fatface', serif;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: white;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+            text-wrap: pretty;
+        }
+
+        .noise::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--border);
+        }
+
+        .text-serif {
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .text-display {
+            font-family: var(--font-display);
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            text-wrap: balance;
+        }
+
+        .tracking-ui {
+            letter-spacing: 0.08em;
+        }
+
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 80% 20%, oklch(25% 0.12 260 / 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, oklch(20% 0.1 340 / 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, oklch(15% 0.02 240) 0%, var(--bg) 100%);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body class="noise animate-fade-in">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { motion, useScroll, useTransform, useSpring, AnimatePresence } = Motion;
+
+        // Custom Cursor
+        const CustomCursor = () => {
+            const [position, setPosition] = React.useState({ x: 0, y: 0 });
+            const [hovered, setHovered] = React.useState(false);
+            const [hidden, setHidden] = React.useState(true);
+
+            React.useEffect(() => {
+                const handleMouseMove = (e) => {
+                    setPosition({ x: e.clientX, y: e.clientY });
+                    if (hidden) setHidden(false);
+                };
+                const handleMouseEnter = () => setHidden(false);
+                const handleMouseLeave = () => setHidden(true);
+                const handleMouseOver = (e) => {
+                    const el = e.target;
+                    if (el && (
+                        el.tagName === 'A' || 
+                        el.tagName === 'BUTTON' || 
+                        el.closest('a') || 
+                        el.closest('button') || 
+                        el.closest('.clickable')
+                    )) {
+                        setHovered(true);
+                    } else {
+                        setHovered(false);
+                    }
+                };
+
+                window.addEventListener('mousemove', handleMouseMove);
+                document.body.addEventListener('mouseenter', handleMouseEnter);
+                document.body.addEventListener('mouseleave', handleMouseLeave);
+                window.addEventListener('mouseover', handleMouseOver);
+
+                return () => {
+                    window.removeEventListener('mousemove', handleMouseMove);
+                    document.body.removeEventListener('mouseenter', handleMouseEnter);
+                    document.body.removeEventListener('mouseleave', handleMouseLeave);
+                    window.removeEventListener('mouseover', handleMouseOver);
+                };
+            }, [hidden]);
+
+            if (hidden) return null;
+
+            return (
+                <React.Fragment>
+                    <div 
+                        className="hidden md:block fixed pointer-events-none z-[9999] rounded-full transition-transform duration-100 ease-out"
+                        style={{
+                            left: position.x - 4,
+                            top: position.y - 4,
+                            width: 8,
+                            height: 8,
+                            transform: hovered ? 'scale(2.5)' : 'scale(1)',
+                            mixBlendMode: 'difference',
+                            backgroundColor: 'white'
+                        }}
+                    />
+                    <div 
+                        className="hidden md:block fixed pointer-events-none z-[9998] rounded-full border transition-all duration-300 ease-out"
+                        style={{
+                            left: position.x - 20,
+                            top: position.y - 20,
+                            width: 40,
+                            height: 40,
+                            transform: hovered ? 'scale(1.4)' : 'scale(1)',
+                            borderColor: 'oklch(58% 0.22 265 / 0.4)',
+                            opacity: hovered ? 0.8 : 0.4
+                        }}
+                    />
+                </React.Fragment>
+            );
+        };
+
+        const Navbar = () => {
+            const { scrollY } = useScroll();
+            const width = useTransform(scrollY, [0, 100], ["100%", "fit-content"]);
+            const y = useTransform(scrollY, [0, 100], [0, 24]);
+            const springY = useSpring(y, { stiffness: 100, damping: 20 });
+            const [isMobile, setIsMobile] = React.useState(false);
+            const [activePage, setActivePage] = React.useState('about');
+
+            React.useEffect(() => {
+                const handleResize = () => setIsMobile(window.innerWidth < 1024);
+                handleResize();
+                window.addEventListener('resize', handleResize);
+                return () => window.removeEventListener('resize', handleResize);
+            }, []);
+            
+            return (
+                <React.Fragment>
+                    {/* Desktop Navbar (Large Screens) */}
+                    <motion.nav 
+                        style={isMobile ? {} : { y: springY }}
+                        className="fixed top-0 left-0 z-50 px-4 md:px-8 w-full hidden lg:flex justify-center pointer-events-none"
+                        aria-label="Desktop Navigation"
+                    >
+                        <motion.div 
+                            style={{ width }}
+                            className="glass px-6 md:px-10 py-4 rounded-full flex justify-between items-center gap-12 pointer-events-auto shadow-2xl shadow-black/40 w-full max-w-5xl"
+                        >
+                            <a href="index.html" className="flex items-center group" aria-label="DesignwithEmon Home">
+                                <div className="text-xl font-bold text-display tracking-tight text-white uppercase group-hover:text-accent transition-colors">
+                                    Designwith<span className="text-serif font-light lowercase">Emon.</span>
+                                </div>
+                            </a>
+                            <div className="flex gap-12 text-[10px] font-bold uppercase tracking-ui text-muted" role="menubar">
+                                <a href="portfolio.html" className={`${activePage === 'works' ? 'text-accent' : 'hover:text-white'} transition-colors relative group`} role="menuitem">
+                                    Selected Work
+                                    <span className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ${activePage === 'works' ? 'w-full' : 'w-0 group-hover:w-full'}`} aria-hidden="true"></span>
+                                </a>
+                                <a href="services.html" className={`${activePage === 'services' ? 'text-accent' : 'hover:text-white'} transition-colors relative group`} role="menuitem">
+                                    Services
+                                    <span className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ${activePage === 'services' ? 'w-full' : 'w-0 group-hover:w-full'}`} aria-hidden="true"></span>
+                                </a>
+                                <a href="about.html" className={`${activePage === 'about' ? 'text-accent' : 'hover:text-white'} transition-colors relative group`} role="menuitem">
+                                    About
+                                    <span className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ${activePage === 'about' ? 'w-full' : 'w-0 group-hover:w-full'}`} aria-hidden="true"></span>
+                                </a>
+                                <a href="contact.html" className={`${activePage === 'contact' ? 'text-accent' : 'hover:text-white'} transition-colors relative group`} role="menuitem">
+                                    Contact
+                                    <span className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ${activePage === 'contact' ? 'w-full' : 'w-0 group-hover:w-full'}`} aria-hidden="true"></span>
+                                </a>
+                            </div>
+                            
+                            <div>
+                                <a href="contact.html" className="inline-block text-[10px] font-black uppercase tracking-ui bg-accent/10 text-accent px-4 py-2 rounded-full border border-accent/20 hover:bg-accent hover:text-white transition-all whitespace-nowrap" aria-label="Contact Page">
+                                    Contact
+                                </a>
+                            </div>
+                        </motion.div>
+                    </motion.nav>
+
+                    {/* Mobile Bottom Navbar (Phone & Tablet) */}
+                    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] z-50 lg:hidden glass px-6 py-3 rounded-2xl flex justify-between items-center shadow-[0_8px_32px_rgba(0,0,0,0.6)] border border-white/10 bg-black/90 backdrop-blur-md pointer-events-auto">
+                        <a href="index.html" className={`flex flex-col items-center gap-1.5 transition-colors ${activePage === 'home' ? 'text-accent' : 'text-muted hover:text-white'}`}>
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                            <span className="text-[8px] font-mono tracking-widest uppercase font-bold">Home</span>
+                        </a>
+                        <a href="services.html" className={`flex flex-col items-center gap-1.5 transition-colors ${activePage === 'services' ? 'text-accent' : 'text-muted hover:text-white'}`}>
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span className="text-[8px] font-mono tracking-widest uppercase font-bold">Services</span>
+                        </a>
+                        <a href="portfolio.html" className={`flex flex-col items-center gap-1.5 transition-colors ${activePage === 'works' ? 'text-accent' : 'text-muted hover:text-white'}`}>
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2m0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            <span className="text-[8px] font-mono tracking-widest uppercase font-bold">Works</span>
+                        </a>
+                        <a href="about.html" className={`flex flex-col items-center gap-1.5 transition-colors ${activePage === 'about' ? 'text-accent' : 'text-muted hover:text-white'}`}>
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            <span className="text-[8px] font-mono tracking-widest uppercase font-bold">About</span>
+                        </a>
+                        <a href="contact.html" className={`flex flex-col items-center gap-1.5 transition-colors ${activePage === 'contact' ? 'text-accent' : 'text-muted hover:text-white'}`}>
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                            <span className="text-[8px] font-mono tracking-widest uppercase font-bold">Contact</span>
+                        </a>
+                    </div>
+                </React.Fragment>
+            );
+        };
+
+        const Footer = () => (
+            <footer id="contact" className="px-6 py-40 bg-white/[0.01] relative overflow-hidden" aria-label="Site Footer">
+                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+                <div className="max-w-7xl mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 mb-40">
+                        <div className="lg:col-span-6">
+                            <div className="flex items-center gap-4 mb-10">
+                                <span className="text-accent uppercase tracking-ui text-[10px] font-bold block">Get in touch</span>
+                                <span className="h-px w-12 bg-accent/30" aria-hidden="true"></span>
+                            </div>
+                            <h2 className="text-[clamp(4rem,10vw,8rem)] font-black text-display leading-[0.9] mb-12 uppercase">
+                                Let's <br/>
+                                <span className="text-serif font-light italic text-accent lowercase">Converse.</span>
+                            </h2>
+                            <p className="text-muted text-xl font-light leading-relaxed max-w-md opacity-80">
+                                Currently based in <span className="text-white">Mymensingh</span>, working globally. Always open for extraordinary collaborations and digital experiments.
+                            </p>
+                        </div>
+                        <div className="lg:col-span-6 flex flex-col justify-end gap-12">
+                            <div>
+                                <p className="text-[10px] font-black uppercase tracking-ui text-accent mb-4">Direct Mail</p>
+                                <a href="mailto:emons@vibeflow.team" className="text-2xl md:text-4xl font-bold text-white hover:text-accent transition-colors break-all">emons@vibeflow.team</a>
+                            </div>
+                            <div>
+                                <p className="text-[10px] font-black uppercase tracking-ui text-accent mb-4">Phone & WhatsApp</p>
+                                <a href="https://wa.me/8801940761253" target="_blank" className="text-2xl md:text-4xl font-bold text-white hover:text-accent transition-colors">+880 1940 761253</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5 pt-12 text-[10px] font-bold uppercase tracking-ui text-muted">
+                        <div className="flex gap-8">
+                            <a href="https://wa.me/8801940761253" target="_blank" className="hover:text-white transition-colors">WhatsApp</a>
+                            <a href="https://linkedin.com" target="_blank" className="hover:text-white transition-colors">LinkedIn</a>
+                            <a href="https://behance.net" target="_blank" className="hover:text-white transition-colors">Behance</a>
+                        </div>
+                        <div>
+                            DesignwithEmon © 2026 • Proud Member of <a href="https://vibeflow.team" target="_blank" className="text-white hover:text-accent transition-colors">vibeflow.team</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        const SkillBar = ({ title, percentage, accent = "var(--accent)" }) => {
+            const widthSpring = useSpring(0, { stiffness: 50, damping: 20 });
+            React.useEffect(() => {
+                widthSpring.set(percentage);
+            }, [percentage]);
+            const width = useTransform(widthSpring, (v) => `${v}%`);
+
+            return (
+                <div className="space-y-3">
+                    <div className="flex justify-between items-end">
+                        <span className="text-xs uppercase tracking-ui font-black text-white">{title}</span>
+                        <span className="text-xs font-mono font-bold text-muted">{percentage}%</span>
+                    </div>
+                    <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden border border-white/5 relative">
+                        <motion.div 
+                            style={{ width, backgroundColor: accent }}
+                            className="h-full rounded-full shadow-lg shadow-accent/25"
+                        />
+                    </div>
+                </div>
+            );
+        };
+
+        const TimelineItem = ({ year, title, role, description, isLast = false }) => (
+            <div className="flex gap-6 lg:gap-10 group relative">
+                {/* Timeline node line */}
+                <div className="flex flex-col items-center">
+                    <div className="w-4 h-4 rounded-full border-2 border-accent bg-bg group-hover:scale-125 transition-transform duration-300 relative z-10 flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    {!isLast && <div className="w-px flex-grow bg-white/10 group-hover:bg-accent/40 transition-colors duration-500 my-2"></div>}
+                </div>
+                {/* Content */}
+                <div className="pb-16 flex-grow">
+                    <span className="text-xs font-mono font-bold text-accent mb-2 block">{year}</span>
+                    <h3 className="text-xl lg:text-2xl font-bold uppercase tracking-ui text-white mb-1 group-hover:text-accent transition-colors">{title}</h3>
+                    <p className="text-serif text-secondary text-sm italic mb-4">{role}</p>
+                    <p className="text-muted text-sm md:text-base font-light leading-relaxed max-w-2xl group-hover:text-white/80 transition-colors">{description}</p>
+                </div>
+            </div>
+        );
+
+        const App = () => (
+            <main>
+                <CustomCursor />
+                <div className="bg-mesh" />
+                <Navbar />
+                
+                {/* Hero Section */}
+                <section className="px-6 pt-64 pb-20 max-w-7xl mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
+                        {/* Profile Image card */}
+                        <motion.div 
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
+                            className="lg:col-span-5 relative group"
+                        >
+                            <div className="absolute -inset-2 bg-gradient-to-tr from-accent to-secondary rounded-[3rem] blur-xl opacity-30 group-hover:opacity-50 transition-opacity duration-700 pointer-events-none"></div>
+                            <div className="relative glass rounded-[2.8rem] p-4 bg-white/[0.02] border-white/10 shadow-2xl overflow-hidden aspect-[4/5]">
+                                <img 
+                                    src="mqg5e5so-Formal-PP.jpg" 
+                                    alt="Abdullah Al Emon" 
+                                    className="w-full h-full object-cover rounded-[2rem] grayscale hover:grayscale-0 transition-all duration-1000 ease-out scale-100 hover:scale-105"
+                                />
+                            </div>
+                        </motion.div>
+                        
+                        {/* Intro text */}
+                        <div className="lg:col-span-7 space-y-8">
+                            <div className="flex items-center gap-4">
+                                <span className="text-accent uppercase tracking-ui text-[10px] font-bold block">About Me</span>
+                                <span className="h-px w-12 bg-accent/30"></span>
+                            </div>
+                            <h1 className="text-[clamp(3.5rem,8vw,6.5rem)] font-black text-display leading-[0.85] uppercase">
+                                Abdullah Al <br/>
+                                <span className="text-serif font-light italic lowercase text-secondary">Emon.</span>
+                            </h1>
+                            <p className="text-2xl text-secondary font-light leading-relaxed font-serif italic max-w-2xl">
+                                "Design is not just what it looks like and feels like. Design is how it works."
+                            </p>
+                            <p className="text-muted text-base lg:text-lg font-light leading-relaxed max-w-2xl">
+                                I am a Senior Graphic Designer at Vibeflow, specializing in the crafting of high-fidelity visual identities, corporate brand programs, typography logo folios, and stunning social media creatives. Over the past 4+ years, I have collaborated with start-ups, agencies, and businesses worldwide to translate functional ideas into visually compelling masterpieces.
+                            </p>
+                            <div className="pt-4">
+                                <a 
+                                    href="contact.html" 
+                                    className="inline-flex justify-center items-center gap-3 btn-primary py-4 px-8 rounded-full font-bold uppercase tracking-widest text-xs shadow-lg shadow-accent/20"
+                                >
+                                    Get In Touch
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                {/* Capabilities & Core Skills */}
+                <section className="px-6 py-40 border-t border-white/5 bg-white/[0.01]">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+                            <div className="lg:col-span-5 space-y-6">
+                                <div className="flex items-center gap-4">
+                                    <span className="text-secondary uppercase tracking-ui text-[10px] font-bold block">Capabilities</span>
+                                    <span className="h-px w-12 bg-secondary/30"></span>
+                                </div>
+                                <h2 className="text-4xl md:text-5xl font-black text-display uppercase leading-[0.9]">
+                                    Technical <br/>
+                                    <span className="text-serif font-light text-accent lowercase italic">Expertise.</span>
+                                </h2>
+                                <p className="text-muted text-base font-light leading-relaxed max-w-md">
+                                    My design system centers around geometric balance, typography grids, and obsidian-level contrast layouts. By utilizing high-end industry tools, I build systems that scale beautifully.
+                                </p>
+                            </div>
+                            
+                            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12">
+                                <div className="space-y-8">
+                                    <SkillBar title="Visual Identity & Branding" percentage={95} accent="var(--accent)" />
+                                    <SkillBar title="Social Media Creatives" percentage={95} accent="var(--secondary)" />
+                                    <SkillBar title="Typography Logo Folios" percentage={90} accent="var(--highlight)" />
+                                </div>
+                                <div className="space-y-8">
+                                    <SkillBar title="Web UI/UX Layouts" percentage={85} accent="var(--secondary)" />
+                                    <SkillBar title="Interactive Menus" percentage={90} accent="var(--accent)" />
+                                    <SkillBar title="Layout Design & Grid Systems" percentage={92} accent="var(--highlight)" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Experience Timeline */}
+                <section className="px-6 py-40 border-t border-white/5">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+                            <div className="lg:col-span-5 space-y-6">
+                                <div className="flex items-center gap-4">
+                                    <span className="text-highlight uppercase tracking-ui text-[10px] font-bold block">History</span>
+                                    <span className="h-px w-12 bg-highlight/30"></span>
+                                </div>
+                                <h2 className="text-4xl md:text-5xl font-black text-display uppercase leading-[0.9]">
+                                    Experience <br/>
+                                    <span className="text-serif font-light text-secondary lowercase italic">Timeline.</span>
+                                </h2>
+                                <p className="text-muted text-base font-light leading-relaxed max-w-md">
+                                    A track record of crafting high-end digital assets, from local brands to international agencies.
+                                </p>
+                            </div>
+                            
+                            <div className="lg:col-span-7">
+                                <TimelineItem 
+                                    year="2024 - Present"
+                                    title="Vibeflow"
+                                    role="Senior Graphic Designer"
+                                    description="Leading brand programs, high-fidelity social ad campaigns, landing page UI prototypes, and creative strategy for diverse global clients as a senior member of the creative team."
+                                />
+                                <TimelineItem 
+                                    year="2022 - 2024"
+                                    title="Independent Brand Designer"
+                                    role="Freelance Consultant"
+                                    description="Partnered with tech startups and culinary brands to establish minimal logos, marketing banners, and visual asset stylebooks."
+                                />
+                                <TimelineItem 
+                                    year="2021 - 2022"
+                                    title="Social Agency Design"
+                                    role="Visual Designer"
+                                    description="Designed hundreds of conversion-focused post templates, ad creatives, and web banners that generated record CTR and brand recall."
+                                    isLast={true}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <Footer />
+            </main>
+        );
+
+        const rootEl = document.getElementById('root');
+        ReactDOM.createRoot(rootEl).render(<App />);
+    </script>
+</body>
+</html>

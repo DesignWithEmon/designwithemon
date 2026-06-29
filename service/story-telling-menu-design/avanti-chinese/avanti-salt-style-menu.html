@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avanti — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #F9F6F0;
+    --text:      #1C1915;
+    --text-dim:  #4A433D;
+    --text-faint:#8C8278;
+    --accent:    #C45C26;
+    --accent-dim:#9B471B;
+    --divider:   #D9D2C7;
+    --divider-light: #E8E2DA;
+    --cream:     #FDFAF6;
+    --tag-veg:   #3B7A3E;
+    --tag-spicy: #C0392B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 2rem auto;
+    background: var(--cream);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    border-radius: 2px;
+    padding: 3rem 3rem 2.5rem;
+    min-height: 100vh;
+  }
+
+  @media (max-width: 960px) {
+    .page { margin: 0; border-radius: 0; padding: 1.5rem; box-shadow: none; }
+  }
+
+  /* ─── HEADER ────────────────────────────── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--divider);
+  }
+  .header-menu {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5.5rem;
+    line-height: 0.85;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+  .header-brand {
+    text-align: right;
+  }
+  .header-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+  .header-brand-name .dot {
+    color: var(--accent);
+  }
+  .header-brand-sub {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-top: 0.1rem;
+  }
+  .header-brand-address {
+    font-size: 0.6rem;
+    color: var(--text-faint);
+    margin-top: 0.4rem;
+    line-height: 1.4;
+  }
+
+  /* ─── TWO-COLUMN LAYOUT ────────────────── */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .columns::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--divider);
+  }
+  .col { padding: 0 2rem; }
+  .col:first-child { padding-left: 0; }
+  .col:last-child { padding-right: 0; }
+
+  @media (max-width: 720px) {
+    .columns { grid-template-columns: 1fr; }
+    .columns::after { display: none; }
+    .col { padding: 0 !important; }
+    .header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .header-brand { text-align: left; }
+    .header-menu { font-size: 4rem; }
+    .page { padding: 1.2rem; }
+  }
+
+  /* ─── SECTION HEADERS ──────────────────── */
+  .section-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin: 2rem 0 0.9rem;
+  }
+  .section-title:first-child { margin-top: 0; }
+  .section-title .sub {
+    font-weight: 400;
+    color: var(--accent-dim);
+    letter-spacing: 0.12em;
+    font-size: 0.65rem;
+  }
+
+  /* ─── MENU ITEM ───────────────────────── */
+  .item {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--divider-light);
+  }
+  .item:last-child { border-bottom: none; }
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .item-name {
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--text);
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .item-price {
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--text);
+    white-space: nowrap;
+    margin-left: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .item-desc {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-top: 0.15rem;
+    padding-right: 4rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 720px) {
+    .item-desc { padding-right: 0; }
+  }
+
+  /* ─── ICONS ───────────────────────────── */
+  .icons { display: inline-flex; gap: 0.2rem; align-items: center; vertical-align: middle; }
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .icon-leaf {
+    color: var(--tag-veg);
+    border: 1.2px solid var(--tag-veg);
+    background: transparent;
+    font-size: 7px;
+  }
+  .icon-chili {
+    color: var(--tag-spicy);
+    border: 1.2px solid var(--tag-spicy);
+    background: transparent;
+  }
+  .icon-chef {
+    color: var(--accent);
+    border: 1.2px solid var(--accent);
+    background: transparent;
+  }
+
+  /* ─── FOOTER ──────────────────────────── */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--divider);
+    font-size: 0.58rem;
+    color: var(--text-faint);
+  }
+  .footer-legend { display: flex; gap: 1rem; align-items: center; }
+  .footer-legend .icon { width: 12px; height: 12px; font-size: 6px; }
+  .footer-disclaimer { text-align: right; line-height: 1.5; max-width: 60%; }
+
+  /* ─── PRINT ───────────────────────────── */
+  @media print {
+    body { background: white; }
+    body::before { display: none; }
+    .page { box-shadow: none; margin: 0; padding: 0.4in 0.45in; max-width: 100%; min-height: auto; border-radius: 0; }
+    .item { padding: 0.35rem 0; }
+    .section-title { margin: 1.2rem 0 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <div class="header">
+    <div class="header-menu">MENU</div>
+    <div class="header-brand">
+      <div class="header-brand-name">Av<span class="dot">a</span>nti</div>
+      <div class="header-brand-sub">Fresh &amp; Classy</div>
+      <div class="header-brand-address">
+        25, TN Roy Road, Amlapara<br>
+        Mymensingh, Bangladesh<br>
+        017 55 55 99 33
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TWO COLUMNS ═══════════ -->
+  <div class="columns">
+
+    <!-- ── LEFT COLUMN ── -->
+    <div class="col">
+
+      <div class="section-title">Starters</div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Calamari Fritters <span class="icons"><span class="icon icon-chef">★</span></span></span>
+          <span class="item-price">400 Tk</span>
+        </div>
+        <div class="item-desc">Deep-fried calamari rings served with tartar sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Thai Fried Chicken <span class="icons"><span class="icon icon-chili">🌶</span></span></span>
+          <span class="item-price">620 Tk</span>
+        </div>
+        <div class="item-desc">Deep-fried farm chicken, Thai spicy dipping sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Masala Potato Wedges <span class="icons"><span class="icon icon-chef">★</span></span></span>
+          <span class="item-price">170 Tk</span>
+        </div>
+        <div class="item-desc">Crispy wedges with Chef's special sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Chicken Steam Momo</span>
+          <span class="item-price">350 Tk</span>
+        </div>
+        <div class="item-desc">Steamed dumplings with soy-sesame dip</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Vegetable Spring Roll <span class="icons"><span class="icon icon-leaf">🌿</span></span></span>
+          <span class="item-price">280 Tk</span>
+        </div>
+        <div class="item-desc">Vegetable stuffed roll, sweet chili sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Crunchy Drums Wings <span class="icons"><span class="icon icon-chili">🌶</span></span></span>
+          <span class="item-price">350 Tk</span>
+        </div>
+        <div class="item-desc">Crispy wings with house chili sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Garlic Mushroom with Garlic Bread</span>
+          <span class="item-price">240 Tk</span>
+        </div>
+        <div class="item-desc">Sautéed mushrooms, toasted garlic bread</div>
+      </div>
+
+      <div class="section-title">Soups &amp; Salad</div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Thai Soup <span class="icons"><span class="icon icon-chili">🌶</span></span></span>
+          <span class="item-price">200 Tk</span>
+        </div>
+        <div class="item-desc">Hot spicy &amp; sour, prawn, chicken &amp; mushroom</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Seafood Soup</span>
+          <span class="item-price">750 Tk</span>
+        </div>
+        <div class="item-desc">Thai clear soup, prawn, squid, crab, lemon</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Chicken Corn Soup</span>
+          <span class="item-price">450 Tk</span>
+        </div>
+        <div class="item-desc">Minced chicken, duck egg drop</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Yum Talay (Seafood Salad) <span class="icons"><span class="icon icon-chili">🌶</span></span></span>
+          <span class="item-price">750 Tk</span>
+        </div>
+        <div class="item-desc">Prawn, squid, crab, Thai spice &amp; lime</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Chicken Cashew-nut Salad</span>
+          <span class="item-price">550 Tk</span>
+        </div>
+        <div class="item-desc">Crunchy chicken, tom yum, cashew-nut</div>
+      </div>
+
+      <div class="section-title">
+        Noodles &amp; Rice
+        <span class="sub">— served with choice of egg · chicken · prawn</span>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Pad Thai Noodles</span>
+          <span class="item-price">280 Tk</span>
+        </div>
+        <div class="item-desc">Stir-fried with egg, prawn or chicken</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">American Chop Suey <span class="icons"><span class="icon icon-chef">★</span></span></span>
+          <span class="item-price">450 Tk</span>
+        </div>
+        <div class="item-desc">Crispy noodles, chicken, vegetables, fried egg</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Avanti Special Fried Rice</span>
+          <span class="item-price">680 Tk</span>
+        </div>
+        <div class="item-desc">Chicken, prawn, squid &amp; cuttlefish</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Thai Fried Rice</span>
+          <span class="item-price">580 Tk</span>
+        </div>
+        <div class="item-desc">Thai-style with chicken</div>
+      </div>
+
+    </div>
+
+    <!-- ── RIGHT COLUMN ── -->
+    <div class="col">
+
+      <div class="section-title">Mains</div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Chicken Sizzling <span class="icons"><span class="icon icon-chef">★</span></span></span>
+          <span class="item-price">580 Tk</span>
+        </div>
+        <div class="item-desc">Onion, carrot, broccoli, capsicum, sizzling plate</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Kung Pao Chicken <span class="icons"><span class="icon icon-chili">🌶</span></span></span>
+          <span class="item-price">550 Tk</span>
+        </div>
+        <div class="item-desc">Capsicum, dry chili, spring onion &amp; nuts</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Chicken Bulgogi Curry</span>
+          <span class="item-price">580 Tk</span>
+        </div>
+        <div class="item-desc">Tender chicken in rich spiced sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Turkish Chicken Creamy Sauce</span>
+          <span class="item-price">600 Tk</span>
+        </div>
+        <div class="item-desc">Creamy sauce, aromatic herbs</div>
+      </div>
+
+      <div class="section-title">From the Sea</div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Kung Pad Prik Sod <span class="icons"><span class="icon icon-chili">🌶</span></span></span>
+          <span class="item-price">560 Tk</span>
+        </div>
+        <div class="item-desc">Stir-fried prawn with chili &amp; onion</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Prawn Sizzling</span>
+          <span class="item-price">650 Tk</span>
+        </div>
+        <div class="item-desc">Onion, capsicum, carrot, broccoli, spring onion</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Fried Pomfret <span class="icons"><span class="icon icon-chef">★</span></span></span>
+          <span class="item-price">750 Tk</span>
+        </div>
+        <div class="item-desc">Silver pomfret, Chef's special lime sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Fish Mandarin</span>
+          <span class="item-price">520 Tk</span>
+        </div>
+        <div class="item-desc">Glazed fish in mandarin sweet-savory sauce</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Whole Grill Red Snapper</span>
+          <span class="item-price">220 Tk</span>
+        </div>
+        <div class="item-desc">Per 100g, grilled to perfection</div>
+      </div>
+
+      <div class="section-title">From the Land</div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Beef Sizzling <span class="icons"><span class="icon icon-chef">★</span></span></span>
+          <span class="item-price">650 Tk</span>
+        </div>
+        <div class="item-desc">Strip-cut beef, onion, capsicum, hot plate</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Mutton Masala</span>
+          <span class="item-price">800 Tk</span>
+        </div>
+        <div class="item-desc">Bone-in mutton, rich masala gravy</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Beef Ginger Mushroom</span>
+          <span class="item-price">650 Tk</span>
+        </div>
+        <div class="item-desc">Sliced beef, mushroom, ginger, pepper</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Boneless Beef Cashew-nut</span>
+          <span class="item-price">620 Tk</span>
+        </div>
+        <div class="item-desc">Tender beef with roasted cashew nuts</div>
+      </div>
+
+      <div class="section-title">Pasta &amp; Burgers</div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Oven Baked Pasta</span>
+          <span class="item-price">380 Tk</span>
+        </div>
+        <div class="item-desc">Creamy chicken penne, mozzarella</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Fettuccine Alfredo</span>
+          <span class="item-price">400 Tk</span>
+        </div>
+        <div class="item-desc">Rich golden sauce, melted mozzarella</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Cheese Volcano Burger</span>
+          <span class="item-price">270 Tk</span>
+        </div>
+        <div class="item-desc">Cascading cheese, thick patty</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Meat Pressure Burger <span class="icons"><span class="icon icon-chef">★</span></span></span>
+          <span class="item-price">380 Tk</span>
+        </div>
+        <div class="item-desc">Grilled chicken, sausage, smoked cold-cut</div>
+      </div>
+
+      <div class="section-title">Platters</div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Peri Peri Chicken Platter</span>
+          <span class="item-price">440 Tk</span>
+        </div>
+        <div class="item-desc">Thai fried rice, peri peri chicken, wedges</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">BBQ Chicken Meal with Curry</span>
+          <span class="item-price">450 Tk</span>
+        </div>
+        <div class="item-desc">Fried rice, BBQ chicken, curry, coleslaw</div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="item-name">Avanti Special Meal</span>
+          <span class="item-price">360 Tk</span>
+        </div>
+        <div class="item-desc">Fried rice, crispy chicken, chili chicken</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <div class="footer">
+    <div class="footer-legend">
+      <span><span class="icon icon-leaf">🌿</span> Vegetarian</span>
+      <span><span class="icon icon-chili">🌶</span> Spicy</span>
+      <span><span class="icon icon-chef">★</span> Chef Recommended</span>
+    </div>
+    <div class="footer-disclaimer">
+      All prices are in Bangladeshi Taka (BDT) and inclusive of VAT.<br>
+      Service charge may apply. Prices subject to change.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

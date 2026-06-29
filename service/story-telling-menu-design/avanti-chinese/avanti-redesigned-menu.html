@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avanti — Fresh & Classy | Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Karla:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --accent: #C45C26;
+    --accent-hover: #A04A1E;
+    --text: #2D2420;
+    --text-muted: #6B5E53;
+    --text-light: #8C7F74;
+    --border: #E8E2D9;
+    --divider: #D4CCC0;
+    --gold: #B8963E;
+    --tag-bg: #FDF2E9;
+    --tag-text: #B85D19;
+    --spicy: #D4442A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Karla', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle paper texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ─── COVER / HERO ─────────────────────── */
+  .cover {
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 3rem;
+  }
+  .cover-logo {
+    font-family: 'Playfair Display SC', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .cover-logo .dot {
+    color: var(--accent);
+  }
+  .cover-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .cover-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cover-meta svg { width: 14px; height: 14px; opacity: 0.6; }
+
+  /* ─── SECTION HEADERS ──────────────────── */
+  .section-header {
+    text-align: center;
+    margin: 3.5rem 0 2rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+  }
+  .section-header h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0.6rem auto 0;
+    border-radius: 1px;
+  }
+
+  /* ─── TWO-COLUMN GRID ──────────────────── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
+  }
+  @media (max-width: 768px) {
+    .menu-grid { grid-template-columns: 1fr; gap: 0; }
+    .container { padding: 0 1.25rem; }
+    .cover { padding: 3rem 1rem 2.5rem; }
+  }
+  .menu-col {
+    position: relative;
+  }
+  .menu-col + .menu-col::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--divider);
+  }
+  @media (max-width: 768px) {
+    .menu-col + .menu-col::before { display: none; }
+  }
+
+  /* ─── MENU ITEM ───────────────────────── */
+  .menu-item {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .item-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+  .item-name .num {
+    font-weight: 400;
+    color: var(--text-light);
+    font-size: 0.75rem;
+    margin-right: 0.35rem;
+  }
+  .item-name .portion {
+    font-weight: 400;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-left: 0.3rem;
+  }
+  .item-tags {
+    display: inline-flex;
+    gap: 0.35rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.15em 0.5em;
+    border-radius: 3px;
+    line-height: 1;
+  }
+  .tag-spicy { background: #FDE8E4; color: var(--spicy); }
+  .tag-chef { background: var(--tag-bg); color: var(--tag-text); }
+  .tag-veg  { background: #E8F5E9; color: #2E7D32; }
+  .item-price {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    text-align: right;
+    min-width: 65px;
+  }
+  .item-price .size-sm { font-weight: 400; font-size: 0.72rem; color: var(--text-light); }
+  .item-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 0.25rem;
+    line-height: 1.5;
+    padding-right: 70px;
+  }
+  @media (max-width: 768px) {
+    .item-desc { padding-right: 0; }
+  }
+
+  /* ─── FOOTER ──────────────────────────── */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    border-top: 1px solid var(--divider);
+    margin-top: 4rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+  .footer-logo .dot { color: var(--accent); }
+  .footer-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .footer-info span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .footer-info svg { width: 13px; height: 13px; opacity: 0.5; }
+
+  /* ─── LEGEND ──────────────────────────── */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 0.8rem;
+    font-size: 0.7rem;
+    color: var(--text-light);
+  }
+  .legend .tag { font-size: 0.6rem; }
+
+  /* ─── PAGE BREAK INDICATOR ────────────── */
+  .page-divider {
+    text-align: center;
+    margin: 4rem 0 1rem;
+    color: var(--text-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  .page-divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: var(--divider);
+    margin: 0.6rem auto 0;
+  }
+
+  /* ─── SIZE DUAL PRICE ─────────────────── */
+  .dual-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+  }
+  .dual-price .size-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SUB-SECTION ────────────────────── */
+  .sub-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 1.8rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ─── PRINT STYLES ────────────────────── */
+  @media print {
+    body { background: white; }
+    body::before { display: none; }
+    .menu-grid { gap: 0 2rem; }
+    .container { max-width: 100%; padding: 0 0.5in; }
+    .cover { padding: 0.5in 0 0.3in; }
+    .footer { padding: 0.3in 0 0.3in; }
+    .section-header { margin: 1.5rem 0 1rem; }
+    .menu-item { padding: 0.5rem 0; }
+    .page-divider { page-break-before: always; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<div class="cover">
+  <div class="cover-logo">Av<span class="dot">a</span>nti</div>
+  <div class="cover-tagline">Fresh &amp; Classy</div>
+  <div class="cover-meta">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 017 55 55 99 33</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> FB/AVANTIBEST</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 25, TN Roy Road, Amlapara, Mymensingh</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════ PAGE 1: STARTERS + FAST FOOD ═══════════════ -->
+<div class="section-header"><h2>Starters</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">01</span>Masala Potato Wedges <span class="portion">(8 Pcs)</span></span><span class="item-price">170 /-</span></div>
+      <div class="item-desc">Deep-fried potato wedges served with Chef's special sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">02</span>Vegetable Spring Roll <span class="portion">(6 Pcs)</span></span><span class="item-price">280 /-</span></div>
+      <div class="item-desc">Vegetable stuffed roll served with sweet chili sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">03</span>Fried Wonton <span class="portion">(6 Pcs)</span></span><span class="item-price">300 /-</span></div>
+      <div class="item-desc">Deep-fried chicken &amp; prawn wrapped wonton served with sweet chili sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">04</span>Chicken Escalope Fry <span class="portion">(8 Pcs)</span></span><span class="item-price">350 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">05</span>Goan Chicken <span class="portion">(6 Pcs)</span></span><span class="item-price">360 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">06</span>Fried Prawn Finger Roll</span><span class="item-price">380 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">07</span>Cox Fry Loitta <span class="portion">(6 Pcs)</span></span><span class="item-price">300 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">08</span>Spicy Chicken With Cheese</span><span class="item-price">290 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">09</span>Thai Fried Chicken <span class="portion">(6 Pcs)</span></span><span class="item-price">620 /-</span></div>
+      <div class="item-desc">Deep-fried farm chicken served with Thai spicy dipping sauce.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">10</span>Fish Finger <span class="portion">(6 Pcs)</span></span><span class="item-price">340 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">11</span>Calamari Fritters <span class="portion">(120 gm)</span></span><span class="item-price">400 /-</span></div>
+      <div class="item-desc">Deep-fried calamari rings served with tartar sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">12</span>Chicken Steam Momo</span><span class="item-price">350 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">13</span>Garlic Mushroom With Garlic Bread</span><span class="item-price">240 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">14</span>Thai Special Fried Chicken</span><span class="item-price">600 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">15</span>Crunchy Drums Wings <span class="portion">(6 Pcs)</span></span><span class="item-price">350 /-</span></div>
+      <div class="item-desc">Deep-fried crunchy wings served with chili sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">16</span>Chinese Chicken Fry <span class="portion">(6 Pcs)</span></span><span class="item-price">600 /-</span></div>
+      <div class="item-desc">Deep-fried crispy chicken served with Thai spicy dipping sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">17</span>Chicken Fried Wings <span class="portion">(6 Pcs)</span></span><span class="item-price">350 /-</span></div>
+      <div class="item-desc">Deep-fried chicken wings served with hot tomato sauce.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Fast Food &amp; Sandwich</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">18</span>Crispy Fried Chicken <span class="portion">(1 Pcs)</span></span><span class="item-price">160 /-</span></div>
+      <div class="item-desc">Deep-fried chicken served with tomato sauce &amp; French fries.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">19</span>French Fries</span><span class="item-price">170 /-</span></div>
+      <div class="item-desc">Deep-fried French fries served with Chef's special sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">20</span>Buffalo Wings <span class="portion">(6 Pcs)</span></span><span class="item-price">360 /-</span></div>
+      <div class="item-desc">Deep-fried chicken toasted with hot creamy chili sauce.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">21</span>Chicken Sandwich</span><span class="item-price">95 /-</span></div>
+      <div class="item-desc">Bread with chicken &amp; mayo.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">22</span>Smoked Chicken Sandwich</span><span class="item-price">280 /-</span></div>
+      <div class="item-desc">Toasted bread, BBQ chicken with vegetables &amp; mayo.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-section-title" style="text-align:center; border:none; margin:1.5rem 0 0.5rem;">Student Menu</div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">23</span>Meat Box</span><span class="item-price">250 /-</span></div>
+      <div class="item-desc">Includes a variety of cuts and types of meat &amp; mayo.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">24</span>Cream Of Mushroom Soup</span><span class="item-price">300 /-</span></div>
+      <div class="item-desc">A rich and creamy soup made with mushrooms.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Keto Diet &amp; Salad</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">25</span>Keto Meal — 1 (Fish)</span><span class="item-price">320 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">26</span>Keto Meal — 2 (Chicken)</span><span class="item-price">350 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">27</span>Oven Baked Chicken</span><span class="item-price">500 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">28</span>Fresh Salad</span><span class="item-price">420 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">29</span>Green Papaya Salad</span><span class="item-price">420 /-</span></div>
+    </div>
+  </div>
+</div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">30</span>Yum Talay (Seafood Salad)</span><span class="item-price">750 /-</span></div>
+      <div class="item-desc">Juice mixed seafood salad with prawn, squid, cuttle fish, crab, freshness of tomato, onion, Thai spice &amp; lemon juice.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">31</span>Chicken Cashew-nut Salad</span><span class="item-price">550 /-</span></div>
+      <div class="item-desc">Crunchy chicken, tomato, cucumber, onion, coriander leaves, rice powder, spicy chili sauce, tom yum paste, carnation milk &amp; cashew-nut.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SOUP ═══════════════ -->
+<div class="page-divider">&bull; &bull; &bull;</div>
+<div class="section-header"><h2>Soup</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">32</span>Avanti Special Ramen</span><span class="item-price">400 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">33</span>Thai Soup <span class="portion">1:1 / 1:3</span></span><span class="item-price">200 / 580 /-</span></div>
+      <div class="item-desc">A thick hot spicy &amp; sour soup with prawn, chicken &amp; mushroom.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">34</span>Thai Steamboat Soup</span><span class="item-price">700 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">35</span>Chicken Dumpling Soup</span><span class="item-price">580 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">36</span>Special Steam Clear Soup</span><span class="item-price">580 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">37</span>Cream Of Mushroom Soup</span><span class="item-price">750 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">38</span>Chicken Vegetable Clear Soup</span><span class="item-price">520 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">39</span>Chicken Onion Soup</span><span class="item-price">560 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">40</span>Seafood Soup <span class="portion">1:3</span></span><span class="item-price">750 /-</span></div>
+      <div class="item-desc">A Thai spicy clear soup with prawn, squid, cuttlefish, crab, mushroom, Thai herbs &amp; lemon juice.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">41</span>Chicken Corn Soup <span class="portion">1:3</span></span><span class="item-price">450 /-</span></div>
+      <div class="item-desc">Chicken corn soup with minced chicken &amp; duck egg drop.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">42</span>Chef Special Soup <span class="portion">1:3</span></span><span class="item-price">660 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NOODLES + RICE ═══════════════ -->
+<div class="section-header"><h2>Noodles &amp; Chow Mein</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">43</span>Chicken Pie</span><span class="item-price">400 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">44</span>American Chop Suey</span><span class="item-price">450 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">45</span>Pad Thai Noodles <span class="portion">1:1 / 1:2</span></span><span class="item-price">280 / 520 /-</span></div>
+      <div class="item-desc">Stir-fried noodles with egg, prawn or chicken.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">46</span>Sea Food Pad-Thai Noodles <span class="portion">1:2</span></span><span class="item-price">660 /-</span></div>
+      <div class="item-desc">Stir-fried chow mein with squid and catfish.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">47</span>Chef Special Chow Mein <span class="portion">1:1</span></span><span class="item-price">280 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">48</span>Chef Special Chow Mein <span class="portion">1:2</span></span><span class="item-price">560 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Rice</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">49</span>Khaw Phat (Egg Fried Rice)</span><span class="item-price">450 /-</span></div>
+      <div class="item-desc">Stir-fried rice with egg.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">50</span>Khao Pad Kai (Chicken Fried Rice)</span><span class="item-price">550 /-</span></div>
+      <div class="item-desc">Stir-fried rice with chicken.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">51</span>Thai Fried Rice</span><span class="item-price">580 /-</span></div>
+      <div class="item-desc">Thai-style fried rice with chicken.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">52</span>Avanti Special Fried Rice</span><span class="item-price">680 /-</span></div>
+      <div class="item-desc">Stir-fried rice with chicken, prawn, squid &amp; cuttlefish.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHICKEN CURRY ═══════════════ -->
+<div class="page-divider">&bull; &bull; &bull;</div>
+<div class="section-header"><h2>Chicken Curry</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">53</span>Kung Pao Chicken</span><span class="item-price">550 /-</span></div>
+      <div class="item-desc">Stir-fried chicken with capsicum, dry chili, spring onion, onion &amp; nuts.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">54</span>Chicken Bulgogi Curry</span><span class="item-price">580 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">55</span>Chicken Sizzling</span><span class="item-price">580 /-</span></div>
+      <div class="item-desc">Stir-fried chicken with onion, carrot, broccoli, capsicum &amp; spring onion.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">56</span>Foil Chicken Curry</span><span class="item-price">550 /-</span></div>
+      <div class="item-desc">Stir-fried chicken with hot chili sauce, onion, carrot, capsicum &amp; spring onion.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">57</span>Chicken Masala Curry</span><span class="item-price">560 /-</span></div>
+      <div class="item-desc">Stir-fried chicken, basil leaves cooked in a traditional Chinese style.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">58</span>Turkish Chicken With Creamy Sauce</span><span class="item-price">600 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">59</span>Chicken Vegetables with Garlic Sauce</span><span class="item-price">550 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">60</span>Long Bean Chicken Curry</span><span class="item-price">580 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">61</span>Chicken Chilli Curry</span><span class="item-price">600 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BEEF & MUTTON + SEAFOOD ═══════════════ -->
+<div class="section-header"><h2>Beef &amp; Mutton</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">62</span>Beef Sizzling</span><span class="item-price">650 /-</span></div>
+      <div class="item-desc">Strip-cut beef with onion and capsicum, served on a hot sizzling plate.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">63</span>Boneless Beef With Cashew-nut</span><span class="item-price">620 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">64</span>Beef Bulgogi Curry</span><span class="item-price">620 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">65</span>Beef Ginger Mushroom</span><span class="item-price">650 /-</span></div>
+      <div class="item-desc">Beef cooked with garlic &amp; pepper.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">66</span>Mutton Masala</span><span class="item-price">800 /-</span></div>
+      <div class="item-desc">Mutton cooked with masala-style gravy.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Sea Food</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">67</span>Kung Pad Prik Sod <span class="portion">(Prawn Chili Onion)</span></span><span class="item-price">560 /-</span></div>
+      <div class="item-desc">Stir-fried prawn with chili and onion.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">68</span>Fried Prawn Masala</span><span class="item-price">590 /-</span></div>
+      <div class="item-desc">Stir-fried prawn with garlic &amp; pepper.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">69</span>Prawn Sizzling</span><span class="item-price">650 /-</span></div>
+      <div class="item-desc">Stir-fried prawn with onion, capsicum, carrot, broccoli &amp; spring onion.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">70</span>Whole Grill Red Snapper Fish <span class="portion">(Per 100g)</span></span><span class="item-price">220 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">71</span>Whole Steam Fish With Lemon Butter Sauce</span><span class="item-price">220 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">72</span>Fish Mandarin</span><span class="item-price">520 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">73</span>Fried Pomfret</span><span class="item-price">750 /-</span></div>
+      <div class="item-desc">Steamed silver pomfret topped with Chef's special lime sauce.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ VEGETABLE + PASTA + BURGER ═══════════════ -->
+<div class="page-divider">&bull; &bull; &bull;</div>
+<div class="section-header"><h2>Vegetable &amp; Pasta</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">74</span>Pad Pak Ruam <span class="portion">(Thai Mixed Vegetable)</span></span><span class="item-price">500 /-</span></div>
+      <div class="item-desc">Stir-fried Thai mixed vegetables with chicken, prawn, capsicum, mushroom, cauliflower, broccoli, carrot, long bean, cabbage, green peas, baby corn &amp; bean sprouts.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">75</span>Jirou Shucai Zhingguo <span class="portion">(Chinese Vegetable)</span></span><span class="item-price">400 /-</span></div>
+      <div class="item-desc">Chinese vegetable with chicken. Stir-fried vegetables with chicken, taste of China.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">76</span>Oven Baked Pasta</span><span class="item-price">380 /-</span></div>
+      <div class="item-desc">Oven-baked creamy chicken penne pasta topped with mozzarella cheese.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">77</span>Fettuccine Alfredo</span><span class="item-price">400 /-</span></div>
+      <div class="item-desc">Creamy fettuccine tossed in a rich golden sauce, topped with melted mozzarella and served on a bubbling hot skillet.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">78</span>Oven Baked Naga Pasta</span><span class="item-price">400 /-</span></div>
+      <div class="item-desc">Oven-baked creamy chicken penne pasta with Naga.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">79</span>Creamy Mac &amp; Cheese</span><span class="item-price">420 /-</span></div>
+      <div class="item-desc">Overloaded creamy mac &amp; cheese pasta served with garlic bread.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Premium Burger</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">80</span>Crispy Chicken Burger</span><span class="item-price">200 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">81</span>Cheese Volcano</span><span class="item-price">270 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">82</span>Cok Cok Smoky Burger</span><span class="item-price">280 /-</span></div>
+      <div class="item-desc">Smoky grilled chicken, cheese, lettuce, tomato, onion &amp; smoky mayo.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">83</span>Naga Burger</span><span class="item-price">300 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">84</span>Meat Pressure Burger</span><span class="item-price">380 /-</span></div>
+      <div class="item-desc">Grilled chicken, grilled sausage, smoked cold-cut chicken, cheese, lettuce, onion &amp; Chef's special mayo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PIZZA ═══════════════ -->
+<div class="section-header"><h2>Pizza</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row">
+        <span class="item-name"><span class="num">85</span>Cheese Lovers</span>
+        <span class="dual-price"><span class="size-label">M · L</span>580 / 720 /-</span>
+      </div>
+      <div class="item-desc">The right mix of mozzarella cheese with mother sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">86</span>Vegetable Margarita Pizza</span><span class="dual-price"><span class="size-label">M · L</span>690 / 850 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">87</span>Spicy Beef Pizza</span><span class="dual-price"><span class="size-label">M · L</span>700 / 880 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">88</span>Sausage Delight</span><span class="dual-price"><span class="size-label">M · L</span>700 / 880 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">89</span>Chicken Overload</span><span class="dual-price"><span class="size-label">M · L</span>690 / 850 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">90</span>Texas Mix Masala</span><span class="dual-price"><span class="size-label">M · L</span>760 / 900 /-</span></div>
+      <div class="item-desc">Grilled chicken, sausage, chili, jalapeño, sweet corn, olive &amp; cheese.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">91</span>Chicken Exotica</span><span class="dual-price"><span class="size-label">M · L</span>760 / 930 /-</span></div>
+      <div class="item-desc">Combined with marinated chicken, mozzarella cheese, mother sauce, mushroom, capsicum, onion &amp; vegetables.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">92</span>Avanti Special Pizza</span><span class="dual-price"><span class="size-label">M · L</span>800 / 950 /-</span></div>
+      <div class="item-desc">Combined with BBQ chicken, marinated chicken, full of mozzarella cheese, mother sauce, black olives, capsicum, onion &amp; vegetables.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Kids Snacks</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">93</span>French Fries</span><span class="item-price">180 /-</span></div>
+      <div class="item-desc">Deep-fried fries served with mayo.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">94</span>Kids Chicken Sandwich</span><span class="item-price">65 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PLATTERS ═══════════════ -->
+<div class="page-divider">&bull; &bull; &bull;</div>
+<div class="section-header"><h2>Platters</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">95</span>Platter 1 — Peri Peri Chicken</span><span class="item-price">440 /-</span></div>
+      <div class="item-desc">Served with Thai fried rice, Peri Peri chicken, pickle mayo potato wedges, Thai mixed vegetables.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">96</span>Platter 2 — BBQ Chicken Meal With Curry</span><span class="item-price">450 /-</span></div>
+      <div class="item-desc">Served with Thai fried rice, potato wedges, sweet &amp; sour chicken curry, BBQ chicken, mixed vegetables &amp; coleslaw salad.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">97</span>Platter 3 — Teriyaki Chicken</span><span class="item-price">430 /-</span></div>
+      <div class="item-desc">Served with Thai fried rice, teriyaki chicken, Thai mixed vegetables, one sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">98</span>Platter 4 — Rupchanda Fish</span><span class="item-price">440 /-</span></div>
+      <div class="item-desc">Served with Thai fried rice, Rupchanda fry, chicken strips, lemon sauce, Chinese vegetables &amp; coleslaw salad.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">99</span>Platter 5 — Masala Time</span><span class="item-price">425 /-</span></div>
+      <div class="item-desc">Served with masala rice, fried chicken, masala chicken curry, Chinese vegetables &amp; coleslaw salad.</div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">100</span>Platter 6 — Chicken Boustead with Drum Stick</span><span class="item-price">425 /-</span></div>
+      <div class="item-desc">Served with fried rice, chicken boustead, drumstick, juicy wings, mixed vegetables, coleslaw salad &amp; pickle sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">101</span>Platter 7 — Fried Chicken Meal</span><span class="item-price">350 /-</span></div>
+      <div class="item-desc">Served with fried rice, crispy fried chicken, Chinese vegetables &amp; fresh salad.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">102</span>Platter 8 — Avanti Special Meal</span><span class="item-price">360 /-</span></div>
+      <div class="item-desc">Served with fried rice, crispy fried chicken (1 pc), chili chicken (1 pc), Chinese vegetables &amp; fresh salad.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">103</span>Platter 9 — Dori Fish Platter</span><span class="item-price">390 /-</span></div>
+      <div class="item-desc">Served with pan-seared Dory fish fillet, Thai fried rice, sauté vegetable &amp; Thai chili sauce.</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">104</span>Platter 10 — Chicken Streak</span><span class="item-price">450 /-</span></div>
+      <div class="item-desc">Served with butter paper rice, chicken streak, sauté vegetable &amp; special sauce.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BEVERAGES ═══════════════ -->
+<div class="page-divider">&bull; &bull; &bull;</div>
+<div class="section-header"><h2>Hot Coffee</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">105</span>Espresso</span><span class="dual-price"><span class="size-label">S · L</span>140 / 190 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">106</span>Americano</span><span class="dual-price"><span class="size-label">S · L</span>150 / 220 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">107</span>Cappuccino</span><span class="dual-price"><span class="size-label">S · L</span>200 / 260 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">108</span>Latte</span><span class="dual-price"><span class="size-label">S · L</span>200 / 260 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">109</span>Caramel Latte</span><span class="dual-price"><span class="size-label">S · L</span>280 / 320 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">110</span>Hazelnut Latte</span><span class="dual-price"><span class="size-label">S · L</span>280 / 320 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">111</span>Hot Chocolate</span><span class="dual-price"><span class="size-label">S · L</span>190 / 280 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">112</span>Macchiato</span><span class="dual-price"><span class="size-label">S · L</span>150 / 200 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">113</span>Hot Mocha</span><span class="dual-price"><span class="size-label">S · L</span>270 / 320 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">114</span>Affogato</span><span class="dual-price"><span class="size-label">S · L</span>190 / 260 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">115</span>Vanilla Latte</span><span class="dual-price"><span class="size-label">S · L</span>280 / 320 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Over Iced Latte</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">116</span>Iced Americano</span><span class="item-price">180 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">117</span>Iced Mocha</span><span class="item-price">300 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">118</span>Iced Vanilla Latte</span><span class="item-price">280 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">119</span>Iced Caramel Macchiato</span><span class="item-price">300 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Smoothies</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">120</span>Blueberry Smoothie</span><span class="item-price">270 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">121</span>Kiwi Smoothie</span><span class="item-price">270 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">122</span>Mango Smoothie</span><span class="item-price">250 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Lemonade</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">123</span>Mint Lemonade</span><span class="item-price">240 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">124</span>Kiwi Lemonade</span><span class="item-price">250 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">125</span>Peach Lemonade</span><span class="item-price">260 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Frappe Iced Coffee</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">126</span>Hazelnut Frappe</span><span class="item-price">300 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">127</span>Hazelnut Mocha Frappe</span><span class="item-price">350 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">128</span>Caramel Frappe</span><span class="item-price">300 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">129</span>Mocha Frappe</span><span class="item-price">320 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">130</span>Brownie Mocha Frappe</span><span class="item-price">400 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">131</span>Cookies &amp; Cream Frappe</span><span class="item-price">280 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Mocktail</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">132</span>Blue Ocean</span><span class="item-price">230 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">133</span>Virgin Mojito</span><span class="item-price">230 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">134</span>Sunset Mocktail</span><span class="item-price">250 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">135</span>Kiwi Mojito</span><span class="item-price">240 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">136</span>Strawberry Mocktail</span><span class="item-price">230 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">137</span>Purple Huzz</span><span class="item-price">250 /-</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>Juice</h2></div>
+<div class="menu-grid">
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">138</span>Orange Juice</span><span class="item-price">190 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">139</span>Papaya Juice</span><span class="item-price">160 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">140</span>Pineapple Juice</span><span class="item-price">160 /-</span></div>
+    </div>
+  </div>
+  <div class="menu-col">
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">141</span>Mango Juice</span><span class="item-price">160 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">142</span>Apple Juice</span><span class="item-price">220 /-</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="item-row"><span class="item-name"><span class="num">143</span>Seasonal Juice</span><span class="item-price">—</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<div class="footer">
+  <div class="footer-logo">Av<span class="dot">a</span>nti</div>
+  <div style="font-family:'Playfair Display',serif;font-style:italic;color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem;">Fresh &amp; Classy</div>
+  <div class="footer-info">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 017 55 55 99 33</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> FB/AVANTIBEST</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 25, TN Roy Road, Amlapara, Mymensingh, Bangladesh</span>
+  </div>
+  <div class="legend">
+    <span><span class="tag tag-spicy">🌶</span> Spicy</span>
+    <span><span class="tag tag-chef">★</span> Chef Recommended</span>
+    <span><span class="tag tag-veg">🌿</span> Vegetarian</span>
+  </div>
+  <div style="margin-top: 2rem; font-size: 0.7rem; color: var(--text-light); letter-spacing: 0.05em;">
+    Thank you for dining with us. We look forward to welcoming you back.
+  </div>
+</div>
+
+</body>
+</html>

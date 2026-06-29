@@ -1,0 +1,6 @@
+- [completed] 1. Audit current index.html for hierarchy, spacing, and accessibility
+- [completed] 2. Refine typography: update tracking for labels and apply text-wrap: pretty
+- [completed] 3. Polish interaction states: add :focus-visible and refine button hover effects
+- [completed] 4. Enhance accessibility: add ARIA labels to social links and navigation
+- [completed] 5. Motion polish: implement a staggered page-load reveal animation
+- [completed] 6. Final verification: checklist and 5-dim critique pass
